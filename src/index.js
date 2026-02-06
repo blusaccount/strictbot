@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { readdirSync } from 'fs';
 import { createRequire } from 'module';
+import { createServer } from 'http';
 
 const require = createRequire(import.meta.url);
 const sodium = require('libsodium-wrappers');
@@ -72,3 +73,12 @@ client.once(Events.ClientReady, c => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+
+// HTTP Server für Render.com Health Check
+const PORT = process.env.PORT || 3000;
+createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('StrictBot is running!');
+}).listen(PORT, () => {
+    console.log(`✓ Health-Check Server auf Port ${PORT}`);
+});
